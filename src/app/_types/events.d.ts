@@ -65,3 +65,13 @@ export interface DJ {
   } | null
   biography: RichTextContent | null
 }
+
+export interface Band {
+  sys: { id: string }
+  name: string
+  avatar: {
+    url: string
+    title: string
+  } | null
+  biography: RichTextContent | null
+}

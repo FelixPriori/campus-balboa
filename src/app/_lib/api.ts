@@ -4,6 +4,7 @@ import {
   GetAdministratorsSectionDocument,
   GetAllEventSlugsDocument,
   GetAllEventsDocument,
+  GetBandsDocument,
   GetDJsDocument,
   GetEventMetaDataDocument,
   GetEventPageDocument,
@@ -22,7 +23,7 @@ import {
   GetVenuesDocument,
 } from '@/app/_types/generated/graphql'
 import type { GetAllEventsQuery, GetHomePageQuery, GetStaticPageQuery } from '@/app/_types/generated/graphql'
-import type { InstructorData, DJ, PricingData, Venue, Partner, EventBlock } from '@/app/_types/events'
+import type { InstructorData, DJ, Band, PricingData, Venue, Partner, EventBlock } from '@/app/_types/events'
 import type { Mission } from '@/app/_types/missions'
 import type { Administrator } from '@/app/_types/administrator'
 import type { FooterSection } from '@/app/_types/footer'
@@ -266,6 +267,16 @@ export async function getDJs(eventId: string, locale: string, preview = false) {
   }))
 }
 
+export async function getBands(eventId: string, locale: string, preview = false) {
+  const data = await getClient(preview).request(GetBandsDocument, { eventId, locale })
+  return nonNull(data.event?.bandsCollection?.items ?? []).map((item): Band => ({
+    sys: { id: item.sys.id },
+    name: item.name ?? '',
+    avatar: item.photo?.url ? { url: item.photo.url, title: item.photo.title ?? '' } : null,
+    biography: item.biography ?? null,
+  }))
+}
+
 export async function getPartners(eventId: string, locale: string, preview = false) {
   const data = await getClient(preview).request(GetPartnersDocument, { eventId, locale })
   return nonNull(data.event?.partnersCollection?.items ?? []).map((item): Partner => ({
@@ -372,6 +383,6 @@ export type HomePageSection = NonNullable<
 // ─── Re-exported types for consumers ─────────────────────────────────────────
 
 export type { GetAllEventsQuery }
-export type { InstructorData, DJ, PricingData, Venue, Partner, EventBlock, EventListItem } from '@/app/_types/events'
+export type { InstructorData, DJ, Band, PricingData, Venue, Partner, EventBlock, EventListItem } from '@/app/_types/events'
 export type { Mission } from '@/app/_types/missions'
 export type { Administrator } from '@/app/_types/administrator'

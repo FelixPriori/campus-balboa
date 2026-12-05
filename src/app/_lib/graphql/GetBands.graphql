@@ -1,0 +1,30 @@
+query GetBands($eventId: String!, $locale: String!) {
+  event(id: $eventId, locale: $locale) {
+    bandsCollection(limit: 10) {
+      items {
+        sys {
+          id
+        }
+        name
+        biography {
+          json
+          links {
+            assets {
+              block {
+                sys {
+                  id
+                }
+                url
+                description
+              }
+            }
+          }
+        }
+        photo {
+          title
+          url
+        }
+      }
+    }
+  }
+}
