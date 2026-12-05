@@ -11,6 +11,7 @@ import {
   VenuesSection,
   ScheduleSection,
   DJsSection,
+  BandsSection,
   PartnersSection,
 } from './_sections'
 import SectionSkeleton from './_sections/SectionSkeleton'
@@ -251,6 +252,11 @@ export default async function EventPage({ params }: Props) {
         <SectionErrorBoundary label={dict.SectionSkeleton.djs} silent>
           <Suspense fallback={null}>
             <DJsSection eventId={eventId} locale={locale} preview={preview} />
+          </Suspense>
+        </SectionErrorBoundary>
+        <SectionErrorBoundary label={dict.SectionSkeleton.bands} silent>
+          <Suspense fallback={null}>
+            <BandsSection eventId={eventId} locale={locale} preview={preview} />
           </Suspense>
         </SectionErrorBoundary>
         <SectionErrorBoundary label={dict.SectionSkeleton.partners} silent>

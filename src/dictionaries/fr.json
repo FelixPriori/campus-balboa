@@ -40,6 +40,7 @@
     "instructorsTitle": "Enseignant.e.s",
     "pricingTitle": "Tarifs",
     "dJsTitle": "DJs",
+    "bandsTitle": "Bands",
     "venuesTitle": "Lieux",
     "scheduleTitle": "Horaire",
     "partnersTitle": "Collaborateur.ice.s"
@@ -84,6 +85,7 @@
     "venues": "Lieux",
     "schedule": "Horaire",
     "djs": "DJs",
+    "bands": "Orchestres",
     "partners": "Partenaires"
   },
   "FallbackMetaData": {

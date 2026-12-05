@@ -40,6 +40,7 @@
     "instructorsTitle": "Instructors",
     "pricingTitle": "Pricing",
     "dJsTitle": "DJs",
+    "bandsTitle": "Bands",
     "venuesTitle": "Venues",
     "scheduleTitle": "Schedule",
     "partnersTitle": "Partners"
@@ -84,6 +85,7 @@
     "venues": "Venues",
     "schedule": "Schedule",
     "djs": "DJs",
+    "bands": "Bands",
     "partners": "Partners"
   },
   "FallbackMetaData": {

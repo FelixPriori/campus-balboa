@@ -1,9 +1,10 @@
-import { getDJs, getInstructors, getPartners, getPricing, getSchedule, getVenues } from '@/app/_lib/api'
+import { getBands, getDJs, getInstructors, getPartners, getPricing, getSchedule, getVenues } from '@/app/_lib/api'
 import { Locale } from '@/i18n'
 import { getDictionary } from '@/app/dictionaries'
 import Instructors from './Instructors'
 import Pricing from './Pricing'
 import DJs from './DJs'
+import Bands from './Bands'
 import Venues from './Venues'
 import Schedule from './Schedule'
 import Partners from './Partners'
@@ -57,6 +58,12 @@ export async function DJsSection({ eventId, locale, preview }: SectionProps) {
   const [items, dict] = await Promise.all([getDJs(eventId, locale, preview), getDictionary(locale)])
   if (items.length === 0) return null
   return <DJs dJsData={items} sectionTitle={dict.EventPage.dJsTitle} />
+}
+
+export async function BandsSection({ eventId, locale, preview }: SectionProps) {
+  const [items, dict] = await Promise.all([getBands(eventId, locale, preview), getDictionary(locale)])
+  if (items.length === 0) return null
+  return <Bands bandsData={items} sectionTitle={dict.EventPage.bandsTitle} />
 }
 
 export async function PartnersSection({ eventId, locale, preview }: SectionProps) {
