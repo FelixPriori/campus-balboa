@@ -58,6 +58,8 @@
     justify-content: center;
 
     .title {
+      // Matches the global h3 size, so the card looks the same rendered as h3 or h4
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
       text-align: left;
       letter-spacing: 0.1rem;
       margin-block-end: var(--space-4);

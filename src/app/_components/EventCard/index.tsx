@@ -22,9 +22,19 @@ interface EventCard {
     title: string
     url: string
   }
+  /** Heading level for the title, so cards nest under whatever heading precedes them */
+  headingLevel?: 'h3' | 'h4'
 }
 
-export default function EventCard({ image, title, href, tagline, dark, helpText }: EventCard) {
+export default function EventCard({
+  image,
+  title,
+  href,
+  tagline,
+  dark,
+  helpText,
+  headingLevel: Heading = 'h3',
+}: EventCard) {
   return (
     <Link
       href={href}
@@ -40,7 +50,7 @@ export default function EventCard({ image, title, href, tagline, dark, helpText 
         height={96}
       />
       <div className={styles.details}>
-        <h3 className={styles.title}>{title}</h3>
+        <Heading className={styles.title}>{title}</Heading>
         <p className={styles.paragraph}>{tagline}</p>
       </div>
       <div className={styles.arrow}>{!dark ? <ArrowRight /> : <LinesCircle />}</div>
