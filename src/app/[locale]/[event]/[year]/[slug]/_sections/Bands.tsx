@@ -14,11 +14,9 @@ export default function Bands({ bandsData, sectionTitle }: BandsProps) {
         <h2>{sectionTitle}</h2>
         <div className={styles.card}>
           <div className={styles.cardSection}>
-            <div className={styles.bands}>
-              {bandsData.map((band) => (
-                <PersonBlock key={band.sys.id} {...band} variant={PERSON_VARIANT.DJ} />
-              ))}
-            </div>
+            {bandsData.map((band) => (
+              <PersonBlock key={band.sys.id} {...band} variant={PERSON_VARIANT.INSTRUCTOR} nameAbove />
+            ))}
           </div>
         </div>
       </div>
