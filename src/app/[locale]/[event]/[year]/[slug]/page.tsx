@@ -110,11 +110,15 @@ export default async function EventPage({ params }: Props) {
     notFound()
   }
 
-  const isClosed = data.registrationsOpened === true
+  // No registration link means registration hasn't opened yet: show neither the link nor "closed"
+  const hasRegistrationLink = Boolean(data.registrationLink?.href)
+  const isClosed = !hasRegistrationLink
     ? false
-    : data.registrationsOpened === false
-      ? true
-      : data.endDate ? isPast(new Date(data.endDate)) : false
+    : data.registrationsOpened === true
+      ? false
+      : data.registrationsOpened === false
+        ? true
+        : data.endDate ? isPast(new Date(data.endDate)) : false
   const eventId = data.sys.id
   const socialMedia = (data.socialMediaCollection?.items ?? [])
     .filter((i): i is NonNullable<typeof i> => i !== null)
