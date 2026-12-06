@@ -37,6 +37,24 @@
       gap: var(--space-4);
       max-width: min(100%, 1200px);
     }
+
+    .pastEvents {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+
+      // Only separate from the upcoming list when there is one above
+      &:not(:first-child) {
+        margin-block-start: var(--space-12);
+      }
+    }
+
+    .pastEventsTitle {
+      color: var(--campus-color-blanc);
+      letter-spacing: var(--tracking-wider);
+      margin-block-end: var(--space-8);
+    }
   }
 }
 
