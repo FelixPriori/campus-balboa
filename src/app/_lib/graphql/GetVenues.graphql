@@ -1,5 +1,20 @@
 query GetVenues($eventId: String!, $locale: String!) {
   event(id: $eventId, locale: $locale) {
+    # Per-event venues: each links a shared Venue and adds what happens there for this event
+    eventVenuesCollection(limit: 10) {
+      items {
+        sys {
+          id
+        }
+        purpose
+        venue {
+          name
+          venueAddress
+        }
+      }
+    }
+    # Legacy: venues linked directly, with the purpose stored on the shared Venue.
+    # Used only while an event has no eventVenues; remove once all events are migrated.
     venuesCollection(limit: 10) {
       items {
         sys {
