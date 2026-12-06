@@ -4,7 +4,6 @@ import { Markdown, type RichTextContent } from '@/app/_lib/markdown'
 
 export const PERSON_VARIANT = {
   INSTRUCTOR: 'instructor',
-  DJ: 'dj',
 } as const
 
 export type PersonVariant = typeof PERSON_VARIANT[keyof typeof PERSON_VARIANT]
@@ -36,7 +35,7 @@ export function PersonBlock({
               src={avatar.url}
               width={1080}
               height={1080}
-              sizes={variant === PERSON_VARIANT.INSTRUCTOR ? '200px' : '120px'}
+              sizes="200px"
               style={{ objectFit: 'cover' }}
               alt={avatar.title}
             />

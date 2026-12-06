@@ -14,11 +14,9 @@ export default function DJs({ dJsData, sectionTitle }: DJsProps) {
         <h2>{sectionTitle}</h2>
         <div className={styles.card}>
           <div className={styles.cardSection}>
-            <div className={styles.dJs}>
-              {dJsData.map((dj) => (
-                <PersonBlock key={dj.sys.id} {...dj} variant={PERSON_VARIANT.DJ} />
-              ))}
-            </div>
+            {dJsData.map((dj) => (
+              <PersonBlock key={dj.sys.id} {...dj} variant={PERSON_VARIANT.INSTRUCTOR} nameAbove />
+            ))}
           </div>
         </div>
       </div>

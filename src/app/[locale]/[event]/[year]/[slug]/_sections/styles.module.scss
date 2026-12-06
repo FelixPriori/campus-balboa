@@ -227,14 +227,6 @@
   padding-top: 60px;
 }
 
-.dJsSection {
-  .dJs {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--space-6);
-  }
-}
-
 .levelSection {
   .level {
     .levelList {
