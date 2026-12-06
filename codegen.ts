@@ -18,6 +18,12 @@ const codegenConfig: CodegenConfig = {
       preset: 'client',
       config: {
         fragmentMasking: false,
+        // Since client-preset v6, unmapped custom scalars are typed as `unknown`
+        scalars: {
+          DateTime: 'string',
+          // Every JSON field we query is a rich-text body
+          JSON: '@contentful/rich-text-types#Document',
+        },
       },
     },
   },
