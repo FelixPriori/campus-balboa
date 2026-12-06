@@ -4,16 +4,11 @@ query GetPageMetaData($locale: String!, $slug: String) {
       pageMetaData {
         title
         description
-        favicon {
-          url
+        image {
           title
-        }
-        openGraphImage {
-          description
-          image {
-            title
-            url
-          }
+          url
+          width
+          height
         }
       }
     }

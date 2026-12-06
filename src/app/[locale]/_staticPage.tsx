@@ -46,11 +46,17 @@ export function makeStaticPageMetadata({ slug, segments }: StaticPageConfig) {
         url: `${SITE_URL}/${locale}/${segments[locale]}`,
         title: m.title ?? undefined,
         description: m.description ?? undefined,
-        images: m.openGraphImage?.image?.url
-          ? [{ url: m.openGraphImage.image.url, alt: m.openGraphImage?.description ?? '' }]
+        images: m.image?.url
+          ? [
+              {
+                url: m.image.url,
+                alt: m.image.title ?? '',
+                width: m.image.width ?? undefined,
+                height: m.image.height ?? undefined,
+              },
+            ]
           : [],
       },
-      icons: m.favicon?.url ? [{ rel: 'icon', url: m.favicon.url }] : [],
     }
   }
 }

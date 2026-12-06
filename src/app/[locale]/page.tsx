@@ -39,18 +39,21 @@ export async function generateMetadata({ params }: Props) {
       openGraph: {
         type: 'website',
         siteName: 'Campus Balboa',
-        images: [
-          {
-            url: page.openGraphImage?.image?.url,
-            alt: page.openGraphImage?.image?.title,
-          },
-        ],
+        images: page.image?.url
+          ? [
+              {
+                url: page.image.url,
+                alt: page.image.title ?? '',
+                width: page.image.width ?? undefined,
+                height: page.image.height ?? undefined,
+              },
+            ]
+          : [],
         title: page.title,
         url: `${SITE_URL}/${locale}`,
         locale: locale === 'fr' ? 'fr_CA' : 'en_CA',
-        description: page.openGraphImage?.description,
+        description: page.description,
       },
-      icons: [{ rel: 'icon', url: page.favicon?.url }],
     }
   }
 

@@ -4,15 +4,11 @@ query GetEventMetaData($locale: String!, $slug: String) {
       metadata {
         title
         description
-        favicon {
-          url
+        image {
           title
-        }
-        openGraphImage {
-          image {
-            title
-            url
-          }
+          url
+          width
+          height
         }
       }
     }

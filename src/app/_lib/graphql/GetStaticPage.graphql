@@ -24,17 +24,11 @@ query GetStaticPage($slug: String!, $locale: String!, $preview: Boolean) {
       pageMetaData {
         title
         description
-        openGraphImage {
-          description
-          image {
-            url
-            title
-            width
-            height
-          }
-        }
-        favicon {
+        image {
           url
+          title
+          width
+          height
         }
       }
     }

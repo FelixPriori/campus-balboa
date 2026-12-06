@@ -65,10 +65,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonical = `${SITE_URL}/${locale}/${event}/${year}/${slug}`
 
   const ogImage = {
-    url: pageMetaData.openGraphImage?.image?.url ?? '',
-    alt: pageMetaData.title ?? '',
-    width: 1920,
-    height: 1005,
+    url: pageMetaData.image?.url ?? '',
+    alt: pageMetaData.image?.title ?? pageMetaData.title ?? '',
+    width: pageMetaData.image?.width ?? 1920,
+    height: pageMetaData.image?.height ?? 1005,
   }
 
   return {
