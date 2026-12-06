@@ -22,6 +22,7 @@ interface PricingSectionProps extends SectionProps {
 
 export async function InstructorsSection({ eventId, locale, preview }: SectionProps) {
   const [items, dict] = await Promise.all([getInstructors(eventId, locale, preview), getDictionary(locale)])
+  if (items.length === 0) return null
   return <Instructors sectionTitle={dict.EventPage.instructorsTitle} instructorsData={items} />
 }
 
@@ -33,6 +34,7 @@ export async function PricingSection({
   preview,
 }: PricingSectionProps) {
   const [items, dict] = await Promise.all([getPricing(eventId, locale, preview), getDictionary(locale)])
+  if (items.length === 0) return null
   return (
     <Pricing
       pricingData={items}
@@ -46,11 +48,13 @@ export async function PricingSection({
 
 export async function VenuesSection({ eventId, locale, preview }: SectionProps) {
   const [items, dict] = await Promise.all([getVenues(eventId, locale, preview), getDictionary(locale)])
+  if (items.length === 0) return null
   return <Venues venuesData={items} sectionTitle={dict.EventPage.venuesTitle} />
 }
 
 export async function ScheduleSection({ eventId, locale, preview }: SectionProps) {
   const [items, dict] = await Promise.all([getSchedule(eventId, locale, preview), getDictionary(locale)])
+  if (items.length === 0) return null
   return <Schedule scheduleData={items} sectionTitle={dict.EventPage.scheduleTitle} locale={locale} />
 }
 

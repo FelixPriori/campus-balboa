@@ -22,6 +22,7 @@ export default async function Pricing({
 }: PricingProps) {
   const { PricingCard: labels } = await getDictionary(locale as 'en' | 'fr')
   const displayed = getDisplayedPricingTiers(pricingData)
+  if (displayed.length === 0) return null
 
   return (
     <section className={styles.pricingSection}>
