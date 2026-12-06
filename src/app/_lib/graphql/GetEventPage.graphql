@@ -61,7 +61,7 @@ query GetEventPage($locale: String!, $slug: String) {
       metadata {
         description
       }
-      # First venue, for the event's structured data. eventVenues first, legacy venues as fallback.
+      # First venue, for the event's structured data.
       # Not limit 1: the first event venue may point to an unpublished Venue and be skipped.
       eventVenuesCollection(limit: 5) {
         items {
@@ -69,12 +69,6 @@ query GetEventPage($locale: String!, $slug: String) {
             name
             venueAddress
           }
-        }
-      }
-      venuesCollection(limit: 1) {
-        items {
-          name
-          venueAddress
         }
       }
       instructorsCollection(limit: 20) {

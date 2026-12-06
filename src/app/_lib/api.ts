@@ -238,28 +238,18 @@ export async function getVenues(eventId: string, locale: string, preview = false
   const data = await getClient(preview).request(GetVenuesDocument, { eventId, locale })
 
   // An event venue whose Venue is unpublished comes back with venue: null; skip it
-  const eventVenues = nonNull(data.event?.eventVenuesCollection?.items ?? []).flatMap(
-    (item): Venue[] =>
-      item.venue
-        ? [
-            {
-              sys: { id: item.sys.id },
-              name: item.venue.name ?? '',
-              venueAddress: item.venue.venueAddress ?? '',
-              purpose: item.purpose ?? '',
-            },
-          ]
-        : [],
+  return nonNull(data.event?.eventVenuesCollection?.items ?? []).flatMap((item): Venue[] =>
+    item.venue
+      ? [
+          {
+            sys: { id: item.sys.id },
+            name: item.venue.name ?? '',
+            venueAddress: item.venue.venueAddress ?? '',
+            purpose: item.purpose ?? '',
+          },
+        ]
+      : [],
   )
-  if (eventVenues.length > 0) return eventVenues
-
-  // Legacy fallback for events not yet migrated to eventVenues
-  return nonNull(data.event?.venuesCollection?.items ?? []).map((item): Venue => ({
-    sys: { id: item.sys.id },
-    name: item.name ?? '',
-    venueAddress: item.venueAddress ?? '',
-    purpose: item.purpose ?? '',
-  }))
 }
 
 export async function getSchedule(eventId: string, locale: string, preview = false) {

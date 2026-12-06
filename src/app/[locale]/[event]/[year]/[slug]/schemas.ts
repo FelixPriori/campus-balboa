@@ -10,11 +10,7 @@ export function buildEventSchema(
   isClosed: boolean,
   registrationLink: RegistrationLink | null,
 ) {
-  // Prefer the per-event venues; fall back to legacy venues for events not yet migrated
-  const firstVenue =
-    data.eventVenuesCollection?.items?.find((item) => item?.venue)?.venue ??
-    data.venuesCollection?.items?.[0] ??
-    null
+  const firstVenue = data.eventVenuesCollection?.items?.find((item) => item?.venue)?.venue ?? null
 
   const pricingItems = (data.pricingCollection?.items ?? []).filter(
     (p): p is NonNullable<typeof p> => p !== null
