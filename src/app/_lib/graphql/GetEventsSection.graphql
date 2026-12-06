@@ -13,6 +13,7 @@ query GetEventsSection($id: String!, $locale: String!) {
           dark
           tagline
           startDate
+          endDate
           image {
             url
             title

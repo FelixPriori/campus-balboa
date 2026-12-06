@@ -92,6 +92,7 @@ export interface SectionEventData {
   dark: boolean
   tagline: string
   startDate: string
+  endDate: string
   slug: string | null
   image: {
     url: string
@@ -342,6 +343,7 @@ export async function getSectionEvents(sectionId: string | null, locale: string,
       dark: item.dark ?? false,
       tagline: item.tagline ?? '',
       startDate: item.startDate ?? '',
+      endDate: item.endDate ?? '',
       slug: item.slug ?? null,
       image: {
         url: item.image?.url ?? '',
