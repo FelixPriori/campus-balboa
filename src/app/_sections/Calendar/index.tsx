@@ -1,9 +1,21 @@
 'use client'
 import styles from './styles.module.scss'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useSyncExternalStore } from 'react'
 import useMapSize from '@/app/_hooks/useMapSize'
 import { PageSectionProps } from '@/app/_types/sections'
 import { buildGoogleCalendarUrl } from './utils'
+
+const MOBILE_QUERY = '(max-width: 576px)'
+
+function subscribeToMobile(onChange: () => void) {
+  const mq = window.matchMedia(MOBILE_QUERY)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+
+function getIsMobile() {
+  return window.matchMedia(MOBILE_QUERY).matches
+}
 
 interface CalendarProps extends PageSectionProps {
   iFrameTitle: string
@@ -18,15 +30,7 @@ export default function Calendar({
   calendarEmbedTitle,
 }: CalendarProps) {
   const mapSize = useMapSize()
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 576px)')
-    setIsMobile(mq.matches)
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches)
-    mq.addEventListener('change', handler)
-    return () => mq.removeEventListener('change', handler)
-  }, [])
+  const isMobile = useSyncExternalStore(subscribeToMobile, getIsMobile, () => false)
 
   const mapUrl = useMemo(
     () => buildGoogleCalendarUrl({ title: calendarEmbedTitle, locale, isMobile }),

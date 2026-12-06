@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 type MapSize = {
   width: number
@@ -14,30 +14,23 @@ const BREAKPOINTS: Array<{ query: string; size: MapSize }> = [
   { query: '(min-width: 993px)', size: { width: 800, height: 600 } },
 ]
 
+const DEFAULT_SIZE: MapSize = { width: 800, height: 600 }
+
+// Returns one of the constant objects above so the snapshot is referentially stable
 function getSize(): MapSize {
   for (const { query, size } of BREAKPOINTS) {
     if (window.matchMedia(query).matches) return size
   }
-  return { width: 800, height: 600 }
+  return DEFAULT_SIZE
 }
 
-export default function useMapSize() {
-  const [mapSize, setMapSize] = useState<MapSize | undefined>(undefined)
+function subscribe(onChange: () => void) {
+  const queries = BREAKPOINTS.map(({ query }) => window.matchMedia(query))
+  queries.forEach((mq) => mq.addEventListener('change', onChange))
+  return () => queries.forEach((mq) => mq.removeEventListener('change', onChange))
+}
 
-  useEffect(() => {
-    setMapSize(getSize())
-
-    const handlers = BREAKPOINTS.map(({ query }) => {
-      const mq = window.matchMedia(query)
-      const handler = () => setMapSize(getSize())
-      mq.addEventListener('change', handler)
-      return { mq, handler }
-    })
-
-    return () => {
-      handlers.forEach(({ mq, handler }) => mq.removeEventListener('change', handler))
-    }
-  }, [])
-
-  return mapSize
+// Undefined on the server and during hydration, so callers can render a placeholder
+export default function useMapSize(): MapSize | undefined {
+  return useSyncExternalStore<MapSize | undefined>(subscribe, getSize, () => undefined)
 }
