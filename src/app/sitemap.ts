@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return ['fr', 'en'].map((locale) => ({
       url: `${SITE_URL}/${locale}/${EVENT_SEGMENTS[locale as keyof typeof EVENT_SEGMENTS]}/${year}/${slugName}`,
-      lastModified: new Date(startDate),
+      ...(startDate ? { lastModified: new Date(startDate) } : {}),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     }))
